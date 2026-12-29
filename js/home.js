@@ -20,7 +20,7 @@ import {
   setChannelHealth,
 } from './store.js';
 import { loadPlaylist, getFolderTabs } from './m3u-parser.js';
-import { getEpg, getChannelSchedule, getCurrentProgramTitle } from './epg.js';
+import { getEpg, getChannelSchedule, getCurrentProgramTitle, formatTimeRange } from './epg.js';
 import { PlayerController } from './player.js';
 import { icon, logoFallbackDataUri, wireLogoImages } from './icons.js';
 import { escapeHTML, mountBrandIcons, mountIcons, renderFolderPills, registerServiceWorkerSafe } from './ui.js';
@@ -56,6 +56,7 @@ const els = {
   npLogo: document.getElementById('npLogo'),
   npName: document.getElementById('npName'),
   npProgram: document.getElementById('npProgram'),
+  npSchedule: document.getElementById('npSchedule'),
   npBookmark: document.getElementById('npBookmark'),
   npStatusBadge: document.getElementById('npStatusBadge'),
 };

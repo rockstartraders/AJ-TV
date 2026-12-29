@@ -1368,7 +1368,7 @@
   text-overflow: ellipsis;
 }
 
-.np-program {
+.np-schedule {\n  margin: 2px 0 0;\n  font-size: 12px;\n  color: var(--on-surface-variant);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.np-schedule:empty { display: none; }\n\n.np-program {
   font-size: 13px;
   color: var(--on-surface-variant);
   white-space: nowrap;
