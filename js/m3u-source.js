@@ -15,10 +15,11 @@
 export const PROXY_ENDPOINT = '/api/playlist';
 
 /**
- * Same-origin stream relay base path. Used automatically for http:// streams,
+ * Stream relay base path/URL. Used automatically for http:// streams,
  * channels requiring custom User-Agent / Referer headers, and as a fallback.
+ * Set to an absolute Cloudflare Worker URL to avoid geo-blocked Vercel relays.
  */
-export const STREAM_PROXY_ENDPOINT = '/api/stream';
+export const STREAM_PROXY_ENDPOINT = 'https://aj-tv-proxy.jamespaulespea.workers.dev/stream';
 
 /**
  * Optional additional proxy base URLs, e.g. a deployed Cloudflare Worker:
