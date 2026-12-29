@@ -668,11 +668,11 @@
   margin-bottom: var(--space-md);
 }
 
-.lineup-heading .lineup-light {
+.lineup-light {
   font-weight: 300;
 }
 
-.lineup-heading .lineup-bold {
+.lineup-bold {
   font-weight: 700;
 }
 
