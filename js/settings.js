@@ -10,11 +10,13 @@ import { buildRelayUrl, shouldUseRelayFirst } from './stream-relay.js';
 import { crtTvSVG, tvWordHTML } from './icons.js';
 import { mountIcons, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
+import { initPullToRefresh } from './pull-to-refresh.js';
 
 initTheme();
 mountIcons();
 registerServiceWorkerSafe();
 initPwaInstall();
+initPullToRefresh();
 
 const ABOUT_SENTENCE_PLAIN =
   'This free online TV application was custom-made and designed exclusively for AJ for personal use. It is strictly not for sale or commercial distribution.';

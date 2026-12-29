@@ -25,6 +25,7 @@ import { PlayerController } from './player.js';
 import { icon, logoFallbackDataUri, wireLogoImages } from './icons.js';
 import { escapeHTML, mountBrandIcons, mountIcons, renderFolderPills, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
+import { initPullToRefresh } from './pull-to-refresh.js';
 
 initTheme();
 mountBrandIcons();
@@ -32,6 +33,7 @@ mountIcons();
 wireLogoImages(document);
 registerServiceWorkerSafe();
 initPwaInstall();
+initPullToRefresh();
 
 const els = {
   search: document.getElementById('channelSearch'),

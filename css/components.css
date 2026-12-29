@@ -2940,3 +2940,33 @@ button.setting-row:hover {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Pull-to-refresh indicator (mobile/tablet) */
+.ptr-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -44px);
+  z-index: 1400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-md);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.ptr-indicator.is-ready { color: var(--primary); }
+.ptr-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}

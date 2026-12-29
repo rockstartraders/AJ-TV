@@ -10,11 +10,13 @@ import { requestChannelOnHome } from './store.js';
 import { logoFallbackDataUri, wireLogoImages } from './icons.js';
 import { escapeHTML, mountIcons, renderFolderPills, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
+import { initPullToRefresh } from './pull-to-refresh.js';
 
 initTheme();
 mountIcons();
 registerServiceWorkerSafe();
 initPwaInstall();
+initPullToRefresh();
 
 // Build the single shared search element and place it according to viewport.
 const searchWrapper = document.getElementById('searchTemplate').content.firstElementChild.cloneNode(true);

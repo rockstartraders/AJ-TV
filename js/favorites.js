@@ -16,11 +16,13 @@ import { loadPlaylist } from './m3u-parser.js';
 import { icon, logoFallbackDataUri, wireLogoImages } from './icons.js';
 import { escapeHTML, mountIcons, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
+import { initPullToRefresh } from './pull-to-refresh.js';
 
 initTheme();
 mountIcons();
 registerServiceWorkerSafe();
 initPwaInstall();
+initPullToRefresh();
 
 const searchEl = document.getElementById('favSearch');
 const grid = document.getElementById('favoritesGrid');
