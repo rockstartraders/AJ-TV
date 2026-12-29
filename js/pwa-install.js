@@ -85,7 +85,6 @@ function buildSheet() {
         <div class="install-sheet-head-text">
           <div class="install-sheet-title-row">
             <h3 class="install-sheet-title" id="installSheetTitle" aria-label="Install AJ's TV">Install ${brandLabelHTML()}</h3>
-            <span class="install-app-badge">App</span>
           </div>
           <p class="install-sheet-sub" id="installSheetSub">Open it straight from your home screen or desktop in its own window — no browser tab needed.</p>
         </div>
