@@ -2837,3 +2837,16 @@ button.setting-row:hover {
   color: var(--on-surface-variant);
 }
 .scan-results-list li + li { margin-top: 4px; }
+
+/* What's On sticky top (date/time + folder pills) */
+.epg-sticky-top {
+  position: sticky;
+  top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  background: var(--bg);
+  padding-top: 4px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+}
+.epg-sticky-top .epg-hero { margin-bottom: 10px; }
+.epg-sticky-top .epg-folder-tabs { margin-bottom: 0; }

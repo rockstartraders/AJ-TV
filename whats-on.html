@@ -54,17 +54,19 @@
   </header>
 
   <main class="page-main app-shell">
-    <div class="epg-hero">
-      <h1 class="epg-title">WHAT’S ON</h1>
-      <div class="epg-hero-meta">
-        <div class="epg-date" id="epgDate" aria-label="Date"></div>
-        <div class="time-pill" id="timePill">08:00 AM</div>
+    <div class="epg-sticky-top">
+      <div class="epg-hero">
+        <h1 class="epg-title">WHAT’S ON</h1>
+        <div class="epg-hero-meta">
+          <div class="epg-date" id="epgDate" aria-label="Date"></div>
+          <div class="time-pill" id="timePill">08:00 AM</div>
+        </div>
       </div>
+
+      <div class="mobile-search-mount" id="mobileSearchMount"></div>
+
+      <div class="pill-row no-scrollbar epg-folder-tabs" id="folderTabs" role="tablist" aria-label="Stream folders"></div>
     </div>
-
-    <div class="mobile-search-mount" id="mobileSearchMount"></div>
-
-    <div class="pill-row no-scrollbar epg-folder-tabs" id="folderTabs" role="tablist" aria-label="Stream folders"></div>
 
     <section class="epg-list" id="epgList" aria-label="Programme schedule"></section>
     <div class="lineup-empty" id="epgEmpty" hidden>No channels match your search.</div>
