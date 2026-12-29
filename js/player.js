@@ -6,7 +6,7 @@
    ========================================================================== */
 
 import { getSettings, getPlaylistCache, normalizeQuality } from './store.js';
-import { STREAM_PROXY_ENDPOINT } from './m3u-source.js';
+import { STREAM_PROXY_ENDPOINT, CF_STREAM_PROXY_ENDPOINT } from './m3u-source.js';
 import { buildRelayUrl, shouldUseRelayFirst } from './stream-relay.js';
 import { icon, logoFallbackDataUri } from './icons.js';
 
@@ -119,12 +119,7 @@ export class PlayerController {
   _getRelayBase() {
     try {
       const cached = getPlaylistCache();
-      const configured = String(STREAM_PROXY_ENDPOINT || '').trim();
-      // An explicit absolute relay URL (e.g. Cloudflare Worker) takes precedence
-      // over a cached streamBase from another proxy (avoids geo-blocked Vercel relay).
-      const raw = /^https?:\/\//i.test(configured)
-        ? configured
-        : (cached && cached.streamBase) || configured || '/api/stream';
+      const raw = (cached && cached.streamBase) || STREAM_PROXY_ENDPOINT || '/api/stream';
       const u = new URL(raw, location.origin);
       const cleanPath = u.pathname.replace(/\/+$/, '') || '/api/stream';
       return u.origin === location.origin ? cleanPath : `${u.origin}${cleanPath}`;
@@ -134,10 +129,18 @@ export class PlayerController {
   }
 
   _buildRelayUrl(channel, targetUrl = channel?.url) {
+    const target = String(targetUrl || '');
+    const isHttp = target.toLowerCase().startsWith('http://');
+    const needsHeaderRelay = Boolean(channel?.userAgent || channel?.referrer);
+    // For https streams that need UA/Referer relay, prefer Cloudflare Worker
+    // (Vercel relay can be geo-blocked by some providers). For http/mixed-content
+    // streams, use the default relay (Vercel/local) which can reach non-standard ports.
+    const useCf = !isHttp && needsHeaderRelay && /^https?:\/\//i.test(String(CF_STREAM_PROXY_ENDPOINT || ''));
+    const basePath = useCf ? CF_STREAM_PROXY_ENDPOINT : this._getRelayBase();
     const rel = buildRelayUrl(targetUrl, {
       userAgent: channel?.userAgent || '',
       referrer: channel?.referrer || '',
-      basePath: this._getRelayBase(),
+      basePath,
     });
     return rel.startsWith('/') && typeof location !== 'undefined' ? location.origin + rel : rel;
   }
