@@ -21,6 +21,93 @@ export const FOLDER_NAME_MAP = {};
 /** Fallback subtitle shown under a channel name when EPG is unavailable. */
 export const DEFAULT_PROGRAM_LABEL = 'Live programming';
 
+// Confirmed-bad Stream 3 channels (hosted playback test). Hidden from Home/What's On.
+// Kept as a URL blocklist so new playlist entries are not hidden accidentally.
+const BLOCKED_STREAM3_URLS = new Set([
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5171/default_primary.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2406/default_ott.mpd",
+  "http://linearjitp-playback.astro.com.my/dash-wv/linear/1001/default_ott.mpd",
+  "http://linearjitp-playback.astro.com.my/dash-wv/linear/9983/default_ott.mpd",
+  "http://linearjitp-playback.astro.com.my/dash-wv/linear/2306/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/606/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2303/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2305/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/506/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2510/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/501/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/604/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2111/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5051/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5096/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2502/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2709/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5052/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/500/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5110/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2511/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/1008/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/605/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2503/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/900/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5020/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5019/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2110/default_ott.mpd",
+  "https://a116aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/rwcf8uax9l/out/v1/13ccaaacbe1143e69b7732fced73f0ab/cenc.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/509/default_primary.mpd",
+  "https://a196aivottlinear-a.akamaihd.net/OTTB/pdx-nitro/live/clients/dash/enc/o7aqpbb6vv/out/v1/f8f6ef738ef24c4f8176d561ffb8a157/cenc.mpd",
+  "https://a77aivottepl-a.akamaihd.net/pdx-nitro/live/clients/dash/enc/zuf794yutz/out/v1/ca3534bfe4f148298b36719204d108e0/cenc.mpd",
+  "https://abslive.akamaized.net/dash/live/2027618/anc-ph3/manifest.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5060/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2705/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5075/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/403/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/9985/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/100/default_ott.mpd",
+  "https://abslive.akamaized.net/dash/live/2099522/gmapt3/manifest.mpd",
+  "https://abslive.akamaized.net/dash/live/2099522/glife3/manifest.mpd",
+  "https://abslive.akamaized.net/dash/live/2099522/gnews3/manifest.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/1003/default_ott.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5106/default_ott.mpd",
+  "https://abslive.akamaized.net/dash/live/2027618/jeepneytv/manifest.mpd",
+  "https://cache07.zapitv.com/live/eds_c2/nat_geo_wild_hd/dash_live_ez/nat_geo_wild_hd.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5211/default_primary.mpd",
+  "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01006-abs-cbn-kapcha-dash-abscbnono/manifest.mpd",
+  "https://cco-streamer1.cdn.3bbtv.com:8443/3bb/live/302/302.mpd",
+  "https://cco-streamer1.cdn.3bbtv.com:8443/3bb/live/205/205.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Discoveryscience2/default/index.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Discoveryturbo2/default/index.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Koreandramas2/default/index.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Tlc2/default/index.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Animalplanethd2/default/index.mpd",
+  "https://livebytsctbu.vtvprime.vn/mean/BOXHIT/manifest.mpd",
+  "https://livebytsctbu.vtvprime.vn/mean/BM1/manifest.mpd",
+  "https://livebytsctbu.vtvprime.vn/mean/HC/manifest.mpd",
+  "https://abslive.akamaized.net/dash/live/2027618/euronews/manifest.mpd",
+  "https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/403/403.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Shortstv2/default/manifest.mpd",
+  "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/Zeecinemahd/default/manifest.mpd",
+  "https://livebytsctbu.vtvprime.vn/mean/WO/manifest.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5145/default_primary.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5186/default_primary.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5054/default_primary.mpd",
+  "https://abslive.akamaized.net/dash/live/2027618/c1ph/manifest.mpd",
+  "https://tvcdn.tv.telia.lt/live/eds/JimJam/DASH_5_CPIX_NPVR/JimJam.mpd",
+  "http://linearjitp-playback.astro.com.my/dash-wv/linear/5119/default_primary.mpd",
+  "https://livebytsctbu.vtvprime.vn/mean/MUSICBOX/manifest.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/5600/default_primary.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/2407/default_primary.mpd",
+  "https://linearjitp-playback.astro.com.my/dash-wv/linear/1006/default_primary.mpd",
+]);
+
+function isBlockedStream3Channel(provider, url) {
+  return String(provider || '').trim() === 'Stream 3' && BLOCKED_STREAM3_URLS.has(String(url || '').trim());
+}
+
+function filterBlockedChannels(channels) {
+  if (!Array.isArray(channels)) return [];
+  return channels.filter((ch) => ch && !isBlockedStream3Channel(ch.provider, ch.url));
+}
+
 export function slugify(input) {
   return String(input || '')
     .normalize('NFKD')
@@ -337,7 +424,9 @@ export function parseM3U(content) {
     if (ua) channel.userAgent = ua;
     if (ref) channel.referrer = ref;
 
-    channels.push(channel);
+    if (!isBlockedStream3Channel(channel.provider, channel.url)) {
+      channels.push(channel);
+    }
     pending = null;
   }
 
@@ -403,6 +492,7 @@ export function sanitizeProxyChannels(rawChannels) {
     const cleanRef = sanitizeHeaderValue(item.referrer);
     if (cleanUa) ch.userAgent = cleanUa;
     if (cleanRef) ch.referrer = cleanRef;
+    if (isBlockedStream3Channel(ch.provider, ch.url)) continue;
     out.push(ch);
   }
   return out;
@@ -510,7 +600,7 @@ export async function loadPlaylist({ forceReload = false, useCache = true } = {}
   if (useCache && !forceReload) {
     const cached = getPlaylistCache();
     if (isPlaylistCacheCurrent(cached)) {
-      return { ...cached, fromCache: true };
+      return { ...cached, channels: filterBlockedChannels(cached.channels), fromCache: true };
     }
   }
 
@@ -587,7 +677,7 @@ export async function loadPlaylist({ forceReload = false, useCache = true } = {}
     existingCache.channels.length > 0 &&
     existingCache.source !== 'demo'
   ) {
-    return { ...existingCache, fromCache: true };
+    return { ...existingCache, channels: filterBlockedChannels(existingCache.channels), fromCache: true };
   }
 
   const demoChannels = parseM3U(getDemoM3UText());
