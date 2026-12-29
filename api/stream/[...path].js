@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { getStreamRelayResponse, corsHeaders } from './_core.mjs';
+import { getStreamRelayResponse, corsHeaders } from '../_core.mjs';
 
 export const maxDuration = 60;
 
