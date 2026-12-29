@@ -85,13 +85,15 @@ player._updatePlayPauseIcon();
 player._updateVolumeUi();
 player._updateFullscreenIcon();
 
-player.onStateChange((state) => {
+player.onStateChange((p) => {
   const activeChannel = channels.find((c) => c.id === activeChannelId);
   if (!activeChannel) return;
-  if (state.error) {
+  const hasError = !!(p?.els?.errorOverlay && !p.els.errorOverlay.hidden);
+  const isPlaying = !!(p?.video && !p.video.paused && !p.video.ended && p.video.readyState >= 2);
+  if (hasError) {
     setChannelHealth(activeChannel.url, 'unresponsive');
     setNowPlayingStatus('unresponsive');
-  } else if (state.playing && !state.loading) {
+  } else if (isPlaying) {
     setChannelHealth(activeChannel.url, 'working');
     setNowPlayingStatus('working');
   }
