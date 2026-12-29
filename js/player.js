@@ -128,15 +128,15 @@ export class PlayerController {
     }
   }
 
-  _buildRelayUrl(channel, targetUrl = channel?.url) {
+  _buildRelayUrl(channel, targetUrl = channel?.url, basePathOverride = '') {
     const target = String(targetUrl || '');
     const isHttp = target.toLowerCase().startsWith('http://');
     const needsHeaderRelay = Boolean(channel?.userAgent || channel?.referrer);
     // For https streams that need UA/Referer relay, prefer Cloudflare Worker
     // (Vercel relay can be geo-blocked by some providers). For http/mixed-content
     // streams, use the default relay (Vercel/local) which can reach non-standard ports.
-    const useCf = !isHttp && needsHeaderRelay && /^https?:\/\//i.test(String(CF_STREAM_PROXY_ENDPOINT || ''));
-    const basePath = useCf ? CF_STREAM_PROXY_ENDPOINT : this._getRelayBase();
+    const useCf = !basePathOverride && !isHttp && needsHeaderRelay && /^https?:\/\//i.test(String(CF_STREAM_PROXY_ENDPOINT || ''));
+    const basePath = basePathOverride || (useCf ? CF_STREAM_PROXY_ENDPOINT : this._getRelayBase());
     const rel = buildRelayUrl(targetUrl, {
       userAgent: channel?.userAgent || '',
       referrer: channel?.referrer || '',
@@ -168,12 +168,22 @@ export class PlayerController {
     if (relayFirst) {
       // Progressive http:// audio on plain http:// page can also try direct last.
       if (isProgressive && origin.startsWith('http:')) return [relayUrl, direct];
-      // https streams: try relay first but fall back to direct. The relay may be
-      // unavailable/geo-blocked on hosted deployments (e.g. Vercel), while the
-      // browser can often play the https stream directly.
+      // https streams: try relay first but fall back to alternates.
+      // Hosted relays may be geo-blocked (e.g. Astro blocks some regions).
       try {
         const u = new URL(direct);
-        if (u.protocol === 'https:') return [relayUrl, direct];
+        if (u.protocol === 'https:') {
+          const out = [relayUrl];
+          const needsHeaderRelay = Boolean(channel?.userAgent || channel?.referrer);
+          if (needsHeaderRelay) {
+            try {
+              const vercelRelay = this._buildRelayUrl(channel, direct, this._getRelayBase());
+              if (vercelRelay && !out.includes(vercelRelay)) out.push(vercelRelay);
+            } catch {}
+          }
+          if (!out.includes(direct)) out.push(direct);
+          return out;
+        }
       } catch {}
       return [relayUrl];
     }
