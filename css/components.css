@@ -1386,7 +1386,9 @@
 /* Mobile/small-device only: bookmark next to working pill (drawer UI present) */
 #npBookmark { display: none; }
 @media (max-width: 639px) {
-  #npBookmark { display: inline-flex; }
+  #npBookmark { display: inline-flex; color: var(--primary); }
+  #npBookmark[aria-pressed="true"],
+  #npBookmark.is-bookmarked { color: var(--primary); }
 }
 
 .on-air-badge {
