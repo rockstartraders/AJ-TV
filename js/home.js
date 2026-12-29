@@ -349,18 +349,35 @@ async function runUnresponsiveChannelScan() {
   const banner = document.getElementById('scanBanner') || (() => {
     const el = document.createElement('div');
     el.id = 'scanBanner';
-    el.className = 'scan-banner';
-    el.setAttribute('role', 'status');
-    el.setAttribute('aria-live', 'polite');
-    el.innerHTML = '<span class="scan-banner-text"></span><button type="button" class="btn btn-secondary btn-sm" id="scanCancelBtn">Cancel</button>';
+    el.className = 'scan-modal-backdrop';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Scanning channels');
+    el.innerHTML = `
+      <div class="scan-modal-card">
+        <h2 class="modal-title">Scanning Channels</h2>
+        <p class="scan-banner-text" aria-live="polite"></p>
+        <div class="scan-progress" aria-hidden="true"><div class="scan-progress-bar" id="scanProgressBar"></div></div>
+        <p class="scan-progress-meta"><span id="scanProgressCount">0 / 0</span><span id="scanProgressPct">0%</span></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="scanCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="scanCloseBtn" hidden>Close</button>
+        </div>
+      </div>`;
     document.body.appendChild(el);
     return el;
   })();
   const text = banner.querySelector('.scan-banner-text');
   const cancelBtn = banner.querySelector('#scanCancelBtn');
+  const closeBtn = banner.querySelector('#scanCloseBtn');
+  const bar = banner.querySelector('#scanProgressBar');
+  const countEl = banner.querySelector('#scanProgressCount');
+  const pctEl = banner.querySelector('#scanProgressPct');
   let cancelled = false;
   cancelBtn.hidden = false;
+  if (closeBtn) closeBtn.hidden = true;
   cancelBtn.onclick = () => { cancelled = true; text.textContent = 'Cancelling scan...'; };
+  if (closeBtn) closeBtn.onclick = () => { banner.hidden = true; };
 
   const previousId = activeChannelId;
   const previousMuted = els.video.muted;
@@ -371,7 +388,14 @@ async function runUnresponsiveChannelScan() {
   const bad = [];
   let goodCount = 0;
   const total = channels.length;
+  const updateProgress = (done) => {
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    if (bar) bar.style.width = pct + '%';
+    if (countEl) countEl.textContent = `${done} / ${total}`;
+    if (pctEl) pctEl.textContent = pct + '%';
+  };
   banner.hidden = false;
+  updateProgress(0);
 
   const waitForResult = (timeoutMs = 12000) => new Promise((resolve) => {
     let done = false;
@@ -387,7 +411,8 @@ async function runUnresponsiveChannelScan() {
   for (let i = 0; i < channels.length; i++) {
     if (cancelled) break;
     const ch = channels[i];
-    text.textContent = `Scanning channels: ${i + 1}/${total} - checking ${ch.name}...`;
+    text.textContent = `Checking ${ch.name}...`;
+    updateProgress(i);
     try {
       player.load(ch);
       const result = await waitForResult(12000);
@@ -396,6 +421,7 @@ async function runUnresponsiveChannelScan() {
     } catch {
       bad.push(ch.url);
     }
+    updateProgress(i + 1);
     await new Promise((r) => setTimeout(r, 250));
   }
 
@@ -418,8 +444,8 @@ async function runUnresponsiveChannelScan() {
     ? `Scan cancelled. ${bad.length} unresponsive channel(s) hidden so far.`
     : `Scan complete. ${bad.length} unresponsive channel(s) hidden, ${goodCount} working.`;
   cancelBtn.hidden = true;
+  if (closeBtn) closeBtn.hidden = false;
   scanningChannels = false;
-  setTimeout(() => { if (!scanningChannels) banner.hidden = true; }, 8000);
 }
 
 /* --------------------------------------------------------------------------
