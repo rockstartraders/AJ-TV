@@ -12,9 +12,9 @@ import {
   toggleFavorite,
   onStoreSync,
 } from './store.js';
-import { loadPlaylist, getFolderTabs } from './m3u-parser.js';
+import { loadPlaylist } from './m3u-parser.js';
 import { icon, logoFallbackDataUri, wireLogoImages } from './icons.js';
-import { escapeHTML, mountIcons, renderFolderPills, registerServiceWorkerSafe } from './ui.js';
+import { escapeHTML, mountIcons, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
 
 initTheme();
@@ -23,14 +23,12 @@ registerServiceWorkerSafe();
 initPwaInstall();
 
 const searchEl = document.getElementById('favSearch');
-const folderPills = document.getElementById('folderPills');
 const grid = document.getElementById('favoritesGrid');
 const emptyState = document.getElementById('favoritesEmpty');
 const emptyTitle = document.getElementById('emptyTitle');
 const emptyBody = document.getElementById('emptyBody');
 
 let channels = [];
-let activeFolder = 'All';
 let searchQuery = '';
 
 /* Undo snackbar state for deleted favorites */
@@ -108,23 +106,12 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-function renderPills() {
-  const tabs = getFolderTabs(channels);
-  if (!tabs.includes(activeFolder)) activeFolder = 'All';
-  renderFolderPills(folderPills, tabs, activeFolder, (folder) => {
-    activeFolder = folder;
-    renderPills();
-    renderGrid();
-  });
-}
-
 function renderGrid() {
   const favSet = new Set(getFavorites());
   const q = searchQuery.trim().toLowerCase();
 
   const items = channels.filter((ch) => {
     if (!favSet.has(ch.id)) return false;
-    if (activeFolder !== 'All' && ch.provider !== activeFolder) return false;
     if (q && !String(ch.name || '').toLowerCase().includes(q)) return false;
     return true;
   });
@@ -157,7 +144,7 @@ function renderGrid() {
       emptyBody.textContent = 'Bookmark any channel from the lineup to see it here for quick access.';
     } else {
       emptyTitle.textContent = 'No matching favorites';
-      emptyBody.textContent = 'Try a different search term or folder tab to find your saved channels.';
+      emptyBody.textContent = 'Try a different search term to find your saved channels.';
     }
   }
 }
@@ -200,7 +187,6 @@ onStoreSync((event) => {
 document.addEventListener('ryans:playlist', (event) => {
   if (event.detail && Array.isArray(event.detail.channels)) {
     channels = event.detail.channels;
-    renderPills();
     renderGrid();
   }
 });
@@ -213,6 +199,5 @@ document.addEventListener('ryans:playlist', (event) => {
     const result = await loadPlaylist({ useCache: true });
     channels = result.channels || [];
   }
-  renderPills();
   renderGrid();
 })();
