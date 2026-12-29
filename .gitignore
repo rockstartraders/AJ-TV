@@ -11,6 +11,5 @@ node_modules/
 .env.*
 *.local
 
-# Server-side/proxy code (not for public GitHub Pages repo)
-api/
+# Server-side/proxy code (deploy separately if needed)
 proxy/
