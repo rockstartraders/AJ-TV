@@ -1,0 +1,16 @@
+{
+  "name": "graphite-sage-live-ott",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-platform Graphite Sage live TV & radio OTT app (HTML5, CSS3, Vanilla JS ES Modules, Shaka Player, ClearKey DRM).",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "encode": "node scripts/encode-url.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

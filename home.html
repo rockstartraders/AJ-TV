@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8FC">
+  <title>AJ's TV</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('ryansnetcafe_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2218%22%20y%3D%2240%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%2210%22%20fill%3D%22%234DC591%22%20fill-opacity%3D%220.34%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236BE1AB%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cline%20x1%3D%2250%22%20y1%3D%2233%22%20x2%3D%2227%22%20y2%3D%2210%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2233%22%20x2%3D%2273%22%20y2%3D%2210%22%2F%3E%3Cline%20x1%3D%2225%22%20y1%3D%2285%22%20x2%3D%2220%22%20y2%3D%2292%22%2F%3E%3Cline%20x1%3D%2275%22%20y1%3D%2285%22%20x2%3D%2280%22%20y2%3D%2292%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2233%22%20width%3D%2280%22%20height%3D%2253%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2240%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%2210%22%20stroke-width%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%2249%22%20r%3D%224.4%22%20stroke-width%3D%222.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%229%22%20r%3D%223.4%22%20fill%3D%22%236BE1AB%22%2F%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%229%22%20r%3D%223.4%22%20fill%3D%22%236BE1AB%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AJ's TV">
+  <meta name="application-name" content="AJ's TV">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script>
+    // Capture the browser's install prompt early (before ES modules execute).
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__pwaDeferredPrompt = e;
+      try { window.dispatchEvent(new CustomEvent('pwa-prompt-ready')); } catch (_) {}
+    }, { capture: true });
+  </script>
+</head>
+<body class="home-page">
+  <header class="app-header">
+    <div class="app-shell app-header-inner">
+      <div class="header-left">
+        <a href="home.html" class="brand-link" aria-label="Home">
+          <span data-crt-logo data-crt-class="crt-icon brand-logo" aria-hidden="true"></span>
+        </a>
+      </div>
+      <nav class="header-right" aria-label="Primary navigation">
+        <a href="whats-on.html" class="header-pill" aria-label="What's On">
+          <span data-icon="calendar" aria-hidden="true"></span>
+          <span class="header-pill-label">What's On</span>
+        </a>
+        <a href="favorites.html" class="header-pill" aria-label="Favorites">
+          <span data-icon="bookmark" aria-hidden="true"></span>
+          <span class="header-pill-label">Favorites</span>
+        </a>
+        <a href="settings.html" class="icon-btn" aria-label="Settings" title="Settings">
+          <span data-icon="settings" aria-hidden="true"></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main app-shell">
+    <div class="home-layout">
+      <section class="lineup-panel" aria-labelledby="lineupHeading">
+        <h1 class="lineup-heading" id="lineupHeading"><span class="lineup-light">CHANNEL</span> <span class="lineup-bold">LINEUP</span></h1>
+        <div class="lineup-controls">
+          <div class="search-field">
+            <span data-icon="search" aria-hidden="true"></span>
+            <input type="search" id="channelSearch" class="search-input" placeholder="Search Channel" aria-label="Search Channel" autocomplete="off">
+          </div>
+          <div class="pill-row no-scrollbar" id="folderPills" role="tablist" aria-label="Channel folders"></div>
+        </div>
+        <div class="lineup-list-scroll" id="lineupScroll">
+          <div class="channel-list" id="channelList"></div>
+          <div class="lineup-empty" id="lineupEmpty" hidden>No channels match your search.</div>
+        </div>
+      </section>
+
+      <section class="stage-column" aria-label="Now playing player">
+        <div class="video-stage" id="videoStage">
+          <video id="video" class="stage-video" playsinline webkit-playsinline preload="metadata"></video>
+
+          <div class="stage-top-bar"></div>
+
+          <div class="audio-stage" id="audioStage" hidden>
+            <img id="audioLogo" class="audio-stage-logo logo-tile" alt="">
+            <div class="audio-equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="stage-spinner" id="stageSpinner" hidden aria-hidden="true">
+            <div class="spinner-ring"></div>
+          </div>
+
+          <div class="stage-error" id="stageError" hidden role="alert">
+            <p class="stage-error-title">Playback unavailable</p>
+            <p class="stage-error-body" id="stageErrorBody">Unable to play this stream right now.</p>
+            <button type="button" class="btn btn-primary" id="retryBtn">Retry</button>
+          </div>
+
+          <div class="stage-bottom">
+            <button type="button" class="live-buffer-hit" id="bufferHit" aria-label="Live buffer position">
+              <div class="live-buffer-track"><div class="live-buffer-fill" id="bufferFill"></div></div>
+            </button>
+            <div class="transport-row">
+              <button type="button" class="transport-btn" id="playBtn" aria-label="Play" title="Play"></button>
+              <button type="button" class="transport-btn" id="muteBtn" aria-label="Mute" title="Mute"></button>
+              <div class="volume-wrap">
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+              </div>
+              <div class="quality-control">
+                <select id="qualitySelect" class="quality-select" aria-label="Quality">
+                  <option value="auto">Auto</option>
+                </select>
+              </div>
+              <button type="button" class="transport-btn" id="fullscreenBtn" aria-label="Fullscreen" title="Fullscreen"></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="now-playing-card" aria-label="Now playing">
+          <div class="now-playing-grid">
+            <div class="logo-tile np-logo"><img id="npLogo" alt="" data-logo-fallback></div>
+            <div class="np-copy">
+              <h2 class="np-channel-name" id="npName">—</h2>
+              <p class="np-program" id="npProgram">Live programming</p>
+            </div>
+            <div class="np-badges">
+              <span class="on-air-badge">ON AIR</span>
+              <button type="button" class="icon-btn bookmark-btn" id="npBookmark" aria-label="Bookmark channel" aria-pressed="false"></button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.0/shaka-player.compiled.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

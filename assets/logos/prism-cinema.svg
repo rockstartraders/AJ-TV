@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4B3B72"/>
+      <stop offset="1" stop-color="#2B2340"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#g)"/>
+  <path d="M64 24 L88 66 H40 Z" fill="none" stroke="#86DCC9" stroke-width="5"/><line x1="24" y1="48" x2="54" y2="48" stroke="#FFFFFF" stroke-width="3"/><line x1="74" y1="48" x2="102" y2="36" stroke="#6BE1AB" stroke-width="3"/>
+  <text x="64" y="103" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">PRISM</text>
+</svg>

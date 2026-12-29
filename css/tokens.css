@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Graphite Sage — Color & Design Tokens (Light / Dark Adaptive)
+   ========================================================================== */
+
+:root {
+  /* Light Mode (Default when OS is light) */
+  --bg: #FBF8FC;
+  --surface: #FBF8FC;
+  --surface-lowest: #FFFFFF;
+  --surface-low: #F6F2F7;
+  --surface-container: #F0EDF1;
+  --surface-high: #EAE7EB;
+  --surface-highest: #E4E1E6;
+  --on-surface: #1B1B1E;
+  --on-surface-variant: #3D4A42;
+
+  --primary: #006C49;
+  --on-primary: #FFFFFF;
+  --primary-container: #4DC591;
+  --on-primary-container: #004E33;
+
+  --secondary: #5D5E66;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #E2E1EB;
+  --on-secondary-container: #63646C;
+
+  --tertiary: #006B5C;
+  --on-tertiary: #FFFFFF;
+
+  --outline: #6D7A71;
+  --outline-variant: #BCCAC0;
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+
+  /* Status & Shared Accents */
+  --live-red: #EF4444;
+  --on-live-red: #1C1C1C;
+  --success: #22C55E;
+  --on-success: #052E16;
+  --warning: #F59E0B;
+  --on-warning: #451A03;
+  --top-wash: transparent;
+
+  /* Typography Families */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale (mobile-first base; scaled in base.css for >=1024px) */
+  --text-display-lg: 28px;
+  --text-headline-lg: 22px;
+  --text-headline-md: 18px;
+  --text-title-lg: 17px;
+  --text-title-md: 14px;
+  --text-body-md: 14px;
+  --text-body-sm: 12px;
+  --text-label-lg: 13px;
+  --text-label-md: 12px;
+  --text-label-sm: 12px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Elevation & Surfaces */
+  --header-bg: rgba(251, 248, 252, 0.86);
+  --border-subtle: rgba(109, 122, 113, 0.22);
+  --shadow-sm: 0 1px 2px rgba(20, 35, 27, 0.05), 0 2px 6px rgba(20, 35, 27, 0.04);
+  --shadow-md: 0 6px 20px rgba(20, 35, 27, 0.08), 0 2px 6px rgba(20, 35, 27, 0.04);
+  --shadow-lg: 0 18px 44px rgba(15, 28, 21, 0.16), 0 4px 12px rgba(15, 28, 21, 0.08);
+  --primary-soft: rgba(0, 108, 73, 0.10);
+  --primary-soft-strong: rgba(0, 108, 73, 0.16);
+  --scrim: rgba(10, 18, 14, 0.56);
+  --stage-bg: #0E0E11;
+
+  /* Layout & Motion */
+  --header-height: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.dark {
+  /* Dark Mode */
+  --bg: #131316;
+  --surface: #131316;
+  --surface-lowest: #0E0E11;
+  --surface-low: #1B1B1E;
+  --surface-container: #1F1F22;
+  --surface-high: #2A2A2D;
+  --surface-highest: #353438;
+  --on-surface: #E4E1E6;
+  --on-surface-variant: #BCCAC0;
+
+  --primary: #6BE1AB;
+  --on-primary: #003824;
+  --primary-container: #4DC591;
+  --on-primary-container: #004E33;
+
+  --secondary: #C6C6CF;
+  --on-secondary: #2F3037;
+  --secondary-container: #45464E;
+  --on-secondary-container: #B4B4BD;
+
+  --tertiary: #86DCC9;
+  --on-tertiary: #00382F;
+
+  --outline: #87948B;
+  --outline-variant: #3D4A42;
+  --error: #FFB4AB;
+  --on-error: #690005;
+  --top-wash: #1A2220;
+
+  --header-bg: rgba(19, 19, 22, 0.84);
+  --border-subtle: rgba(135, 148, 139, 0.20);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.52), 0 4px 14px rgba(0, 0, 0, 0.32);
+  --primary-soft: rgba(107, 225, 171, 0.11);
+  --primary-soft-strong: rgba(107, 225, 171, 0.18);
+  --scrim: rgba(5, 8, 7, 0.68);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-display-lg: 40px;
+    --text-headline-lg: 30px;
+  }
+}

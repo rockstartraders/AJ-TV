@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "AJ's TV",
+  "short_name": "AJ's TV",
+  "description": "AJ's TV — cross-platform live channels and radio player.",
+  "lang": "en",
+  "categories": ["entertainment"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131316",
+  "theme_color": "#006C49",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

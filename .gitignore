@@ -1,0 +1,16 @@
+﻿# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Node
+node_modules/
+
+# Local env/secrets
+.env
+.env.*
+*.local
+
+# Server-side/proxy code (not for public GitHub Pages repo)
+api/
+proxy/

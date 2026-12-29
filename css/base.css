@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Base Reset, Typography, Adaptive Theme & CRT TV SVG Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg, var(--top-wash) 0%, transparent 360px);
+  background-repeat: no-repeat;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s var(--ease-standard), color 0.2s var(--ease-standard);
+}
+
+h1, h2, h3, h4, p, figure, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+button, [role="button"], a, label, select, summary, [role="tab"], [role="switch"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Remove default search clear decoration inconsistencies while keeping native behavior */
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/* --------------------------------------------------------------------------
+   Typography Scale (Plus Jakarta Sans display / Inter UI / IBM Plex Mono tech)
+   -------------------------------------------------------------------------- */
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-md);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.title-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.title-md {
+  font-family: var(--font-body);
+  font-size: var(--text-title-md);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.label-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-label-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.label-md,
+.label-sm {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Safe Area Shell
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-left: max(var(--space-md), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-md), env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-left: max(var(--space-lg), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-lg), env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-shell {
+    padding-left: max(var(--space-xl), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-xl), env(safe-area-inset-right, 0px));
+  }
+}
+
+.page-main {
+  padding-top: var(--space-md);
+  padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+}
+
+.text-muted {
+  color: var(--on-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   CRT TV SVG Styling & Animations
+   -------------------------------------------------------------------------- */
+
+.crt-icon {
+  color: var(--on-surface);
+  flex: none;
+}
+
+.crt-inline {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.24em;
+  margin-inline: 0.08em;
+  flex: none;
+  color: var(--primary);
+}
+
+.crt-screen-fill {
+  fill: var(--primary-container);
+  fill-opacity: 0.34;
+}
+
+.crt-accent-stroke {
+  stroke: var(--primary);
+}
+
+/* Splash hero CRT animations (pure SVG/CSS, no surrounding box) */
+@keyframes crtFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes crtAntennaLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes crtAntennaRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes crtScreenGlow {
+  0%, 100% { fill-opacity: 0.22; }
+  50% { fill-opacity: 0.5; }
+}
+
+@keyframes crtScanline {
+  0% { transform: translateY(-40px); opacity: 0; }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(60px); opacity: 0; }
+}
+
+.crt-anim-body {
+  animation: crtFloat 3.4s ease-in-out infinite;
+}
+
+.crt-anim-antenna-l {
+  transform-box: view-box;
+  transform-origin: 50px 33px;
+  animation: crtAntennaLeft 3.4s ease-in-out infinite;
+}
+
+.crt-anim-antenna-r {
+  transform-box: view-box;
+  transform-origin: 50px 33px;
+  animation: crtAntennaRight 3.4s ease-in-out infinite;
+}
+
+.crt-clip-scan {
+  animation: crtScanline 2.6s linear infinite;
+}
+
+.crt-anim-screen {
+  animation: crtScreenGlow 2.2s ease-in-out infinite;
+}
+
+.crt-anim-scan {
+  animation: crtScanline 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
