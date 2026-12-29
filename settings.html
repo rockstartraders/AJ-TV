@@ -215,11 +215,14 @@
     </div>
   </div>
 
-  <!-- Scan Unresponsive Channels Warning Modal -->
+  <!-- Scan Unresponsive Channels Warning/Progress Modal -->
   <div class="modal-backdrop" id="scanConfirmModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="scanConfirmTitle" aria-describedby="scanConfirmMessage">
       <h2 class="modal-title" id="scanConfirmTitle">Remove Unresponsive Channels</h2>
       <p class="modal-message" id="scanConfirmMessage">This process may take a while (several minutes) because each channel will be tested. Unresponsive channels will be hidden on this device. You can restore them later.</p>
+      <div class="scan-progress" id="scanProgressWrap" hidden aria-hidden="true"><div class="scan-progress-bar" id="scanProgressBar"></div></div>
+      <p class="scan-progress-meta" id="scanProgressMeta" hidden><span id="scanProgressCount">0 / 0</span><span id="scanProgressPct">0%</span></p>
+      <div id="scanResults" class="scan-results" hidden></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="scanOkBtn">OK</button>
         <button type="button" class="btn btn-secondary" id="scanCancelBtn">Cancel</button>
