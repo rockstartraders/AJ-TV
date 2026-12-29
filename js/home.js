@@ -25,6 +25,7 @@ import { initPwaInstall } from './pwa-install.js';
 initTheme();
 mountBrandIcons();
 mountIcons();
+wireLogoImages(document);
 registerServiceWorkerSafe();
 initPwaInstall();
 
@@ -93,7 +94,7 @@ function programTitleFor(channel) {
 
 function logoImgHTML(channel, cls = '') {
   const src = channel.logo || logoFallbackDataUri(channel.name);
-  return `<img src="${escapeHTML(src)}" alt="" class="${cls}" data-logo-fallback data-channel-name="${escapeHTML(channel.name)}" loading="lazy">`;
+  return `<img src="${escapeHTML(src)}" alt="" class="${cls}" data-logo-fallback data-channel-name="${escapeHTML(channel.name)}" loading="lazy" referrerpolicy="no-referrer">`;
 }
 
 function renderPills() {

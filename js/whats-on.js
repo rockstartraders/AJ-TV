@@ -90,7 +90,7 @@ function renderSchedule() {
 
       const channelHead = `
         <button type="button" class="epg-channel-head" data-open-channel="${escapeHTML(ch.id)}" aria-label="Watch ${nameEsc}">
-          <span class="logo-tile epg-channel-logo"><img src="${escapeHTML(src)}" alt="" data-logo-fallback data-channel-name="${nameEsc}" loading="lazy"></span>
+          <span class="logo-tile epg-channel-logo"><img src="${escapeHTML(src)}" alt="" data-logo-fallback data-channel-name="${nameEsc}" loading="lazy" referrerpolicy="no-referrer"></span>
           <span class="epg-channel-name">${nameEsc}</span>
         </button>
       `;

@@ -136,7 +136,7 @@ function renderGrid() {
       return `
         <article class="fav-card" data-fav-card="${escapeHTML(ch.id)}">
           <button type="button" class="fav-card-main" data-play-fav="${escapeHTML(ch.id)}" aria-label="Watch ${nameEsc}">
-            <span class="logo-tile fav-logo"><img src="${escapeHTML(src)}" alt="" data-logo-fallback data-channel-name="${nameEsc}" loading="lazy"></span>
+            <span class="logo-tile fav-logo"><img src="${escapeHTML(src)}" alt="" data-logo-fallback data-channel-name="${nameEsc}" loading="lazy" referrerpolicy="no-referrer"></span>
             <span class="fav-name">${nameEsc}</span>
           </button>
           <button type="button" class="icon-btn fav-delete-btn" data-remove-fav="${escapeHTML(ch.id)}" aria-label="Delete ${nameEsc} from favorites" title="Remove from Favorites">
