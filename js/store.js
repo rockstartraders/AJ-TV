@@ -15,6 +15,7 @@ export const STORAGE_KEYS = {
   LAST_CHANNEL: 'ryansnetcafe_last_channel',
   SETTINGS: 'ryansnetcafe_settings',
   EPG: 'ryansnetcafe_epg',
+  HIDDEN_CHANNELS: 'ryansnetcafe_hidden_channels',
 };
 
 import { getPlaylistSourceKey } from './m3u-source.js';
@@ -316,4 +317,64 @@ export function onStoreSync(callback) {
       callback(event);
     }
   });
+}
+
+
+/* --------------------------------------------------------------------------
+   Hidden / Unresponsive Channels (local only)
+   -------------------------------------------------------------------------- */
+
+const SCAN_REQUEST_KEY = 'ryansnetcafe_scan_bad_channels';
+
+function normalizeUrlKey(url) {
+  return String(url || '').trim();
+}
+
+export function getHiddenChannelUrls() {
+  const raw = safeGet(STORAGE_KEYS.HIDDEN_CHANNELS);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return [...new Set(parsed.map(normalizeUrlKey).filter(Boolean))];
+  } catch {
+    return [];
+  }
+}
+
+export function setHiddenChannelUrls(urls) {
+  const list = [...new Set((Array.isArray(urls) ? urls : []).map(normalizeUrlKey).filter(Boolean))];
+  safeSet(STORAGE_KEYS.HIDDEN_CHANNELS, JSON.stringify(list));
+  emit('ryans:hidden-channels', { urls: list });
+  return list;
+}
+
+export function addHiddenChannelUrls(urls) {
+  const current = new Set(getHiddenChannelUrls());
+  for (const url of (Array.isArray(urls) ? urls : [])) {
+    const key = normalizeUrlKey(url);
+    if (key) current.add(key);
+  }
+  return setHiddenChannelUrls([...current]);
+}
+
+export function clearHiddenChannelUrls() {
+  safeRemove(STORAGE_KEYS.HIDDEN_CHANNELS);
+  emit('ryans:hidden-channels', { urls: [] });
+}
+
+export function isHiddenChannelUrl(url) {
+  const key = normalizeUrlKey(url);
+  if (!key) return false;
+  return getHiddenChannelUrls().includes(key);
+}
+
+export function requestChannelScan() {
+  safeSet(SCAN_REQUEST_KEY, '1');
+}
+
+export function consumeChannelScanRequest() {
+  const raw = safeGet(SCAN_REQUEST_KEY);
+  if (raw) safeRemove(SCAN_REQUEST_KEY);
+  return raw === '1';
 }

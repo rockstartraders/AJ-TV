@@ -341,6 +341,87 @@ window.addEventListener('pagehide', () => {
   player.destroy();
 });
 
+let scanningChannels = false;
+
+async function runUnresponsiveChannelScan() {
+  if (scanningChannels || !channels.length) return;
+  scanningChannels = true;
+  const banner = document.getElementById('scanBanner') || (() => {
+    const el = document.createElement('div');
+    el.id = 'scanBanner';
+    el.className = 'scan-banner';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.innerHTML = '<span class="scan-banner-text"></span><button type="button" class="btn btn-secondary btn-sm" id="scanCancelBtn">Cancel</button>';
+    document.body.appendChild(el);
+    return el;
+  })();
+  const text = banner.querySelector('.scan-banner-text');
+  const cancelBtn = banner.querySelector('#scanCancelBtn');
+  let cancelled = false;
+  cancelBtn.hidden = false;
+  cancelBtn.onclick = () => { cancelled = true; text.textContent = 'Cancelling scan...'; };
+
+  const previousId = activeChannelId;
+  const previousMuted = els.video.muted;
+  const previousVolume = els.video.volume;
+  els.video.muted = true;
+  els.video.volume = 0;
+
+  const bad = [];
+  let goodCount = 0;
+  const total = channels.length;
+  banner.hidden = false;
+
+  const waitForResult = (timeoutMs = 12000) => new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => { if (done) return; done = true; cleanup(); resolve(r); };
+    const off = player.onStateChange((state) => {
+      if (state.error) finish('bad');
+      else if (state.playing && !state.loading) finish('good');
+    });
+    const timer = setTimeout(() => finish('bad'), timeoutMs);
+    const cleanup = () => { clearTimeout(timer); if (off) off(); };
+  });
+
+  for (let i = 0; i < channels.length; i++) {
+    if (cancelled) break;
+    const ch = channels[i];
+    text.textContent = `Scanning channels: ${i + 1}/${total} - checking ${ch.name}...`;
+    try {
+      player.load(ch);
+      const result = await waitForResult(12000);
+      if (result === 'good') goodCount += 1;
+      else bad.push(ch.url);
+    } catch {
+      bad.push(ch.url);
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+
+  if (bad.length && !cancelled) {
+    addHiddenChannelUrls(bad);
+    channels = channels.filter((ch) => !bad.includes(ch.url));
+    renderPills();
+    renderChannelList();
+    refreshProgramSubtitles();
+  }
+
+  const restore = channels.find((c) => c.id === previousId) || channels[0];
+  if (restore) {
+    selectChannel(restore.id, { play: false, reveal: false });
+  }
+  els.video.muted = previousMuted;
+  els.video.volume = previousVolume;
+
+  text.textContent = cancelled
+    ? `Scan cancelled. ${bad.length} unresponsive channel(s) hidden so far.`
+    : `Scan complete. ${bad.length} unresponsive channel(s) hidden, ${goodCount} working.`;
+  cancelBtn.hidden = true;
+  scanningChannels = false;
+  setTimeout(() => { if (!scanningChannels) banner.hidden = true; }, 8000);
+}
+
 /* --------------------------------------------------------------------------
    Boot — paint instantly from cache, then load fresh if needed
    -------------------------------------------------------------------------- */
@@ -370,5 +451,12 @@ window.addEventListener('pagehide', () => {
     } catch {
       els.npName.textContent = 'Playlist unavailable';
     }
+  }
+
+  const shouldScan = consumeChannelScanRequest() || new URLSearchParams(location.search).get('scan') === '1';
+  if (shouldScan) {
+    try { const u = new URL(location.href); u.searchParams.delete('scan'); history.replaceState({}, '', u.pathname + u.search + u.hash); } catch {}
+    // Let the UI settle before scanning.
+    setTimeout(() => { runUnresponsiveChannelScan().catch(() => { scanningChannels = false; }); }, 600);
   }
 })();

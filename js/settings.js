@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { initTheme, setTheme, applyTheme, getEffectiveTheme } from './theme.js';
-import { getSettings, saveSettings, clearPlaylistCache, clearFavorites } from './store.js';
+import { getSettings, saveSettings, clearPlaylistCache, clearFavorites, requestChannelScan, clearHiddenChannelUrls, getHiddenChannelUrls } from './store.js';
 import { crtTvSVG, tvWordHTML } from './icons.js';
 import { mountIcons, registerServiceWorkerSafe } from './ui.js';
 import { initPwaInstall } from './pwa-install.js';
@@ -137,6 +137,68 @@ document.getElementById('clearFavoritesBtn').addEventListener('click', () => {
   clearFavorites();
   showStatus('All favorites have been cleared.');
 });
+
+const scanBadChannelsBtn = document.getElementById('scanBadChannelsBtn');
+const scanConfirmModal = document.getElementById('scanConfirmModal');
+const scanConfirmMessage = document.getElementById('scanConfirmMessage');
+const scanOkBtn = document.getElementById('scanOkBtn');
+const scanCancelBtn = document.getElementById('scanCancelBtn');
+let scanModalOpen = false;
+let scanPrevFocus = null;
+
+function openScanConfirmModal() {
+  if (!scanConfirmModal) return;
+  const hiddenCount = getHiddenChannelUrls().length;
+  if (scanConfirmMessage) {
+    scanConfirmMessage.textContent = hiddenCount > 0
+      ? `This process may take a while (several minutes) because each channel will be tested. ${hiddenCount} channel(s) are currently hidden. Unresponsive channels will be hidden on this device. You can restore them later.`
+      : 'This process may take a while (several minutes) because each channel will be tested. Unresponsive channels will be hidden on this device. You can restore them later.';
+  }
+  scanPrevFocus = document.activeElement;
+  scanConfirmModal.hidden = false;
+  scanModalOpen = true;
+  requestAnimationFrame(() => { if (scanOkBtn) scanOkBtn.focus(); });
+}
+
+function closeScanConfirmModal() {
+  if (!scanConfirmModal) return;
+  scanConfirmModal.hidden = true;
+  scanModalOpen = false;
+  const restore = scanPrevFocus;
+  scanPrevFocus = null;
+  if (restore && typeof restore.focus === 'function') restore.focus();
+}
+
+if (scanBadChannelsBtn) {
+  scanBadChannelsBtn.addEventListener('click', () => {
+    openScanConfirmModal();
+  });
+}
+if (scanCancelBtn) scanCancelBtn.addEventListener('click', closeScanConfirmModal);
+if (scanOkBtn) {
+  scanOkBtn.addEventListener('click', () => {
+    closeScanConfirmModal();
+    requestChannelScan();
+    showStatus('Starting channel scan...');
+    window.location.href = 'home.html?scan=1';
+  });
+}
+if (scanConfirmModal) {
+  scanConfirmModal.addEventListener('click', (e) => {
+    if (e.target === scanConfirmModal) closeScanConfirmModal();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && scanModalOpen) closeScanConfirmModal();
+});
+
+const restoreHiddenChannelsBtn = document.getElementById('restoreHiddenChannelsBtn');
+if (restoreHiddenChannelsBtn) {
+  restoreHiddenChannelsBtn.addEventListener('click', () => {
+    clearHiddenChannelUrls();
+    showStatus('Hidden channels restored. Reload Home/What’s On to see them.');
+  });
+}
 
 /* --------------------------------------------------------------------------
    App Info & About Modal (CRT SVG replaces visible word "TV")

@@ -162,6 +162,22 @@
           <span class="label-md" style="color: var(--primary); flex: none;">Clear</span>
         </button>
 
+        <button type="button" class="setting-row" id="scanBadChannelsBtn">
+          <span class="setting-label-group">
+            <span class="setting-label">Remove Unresponsive Channels</span>
+            <span class="setting-desc">Test channels and hide ones that do not play. Saved locally on this device.</span>
+          </span>
+          <span class="label-md" style="color: var(--primary); flex: none;">Scan</span>
+        </button>
+
+        <button type="button" class="setting-row" id="restoreHiddenChannelsBtn">
+          <span class="setting-label-group">
+            <span class="setting-label">Restore Hidden Channels</span>
+            <span class="setting-desc">Show channels hidden by the unresponsive-channel scan.</span>
+          </span>
+          <span class="label-md" style="color: var(--primary); flex: none;">Restore</span>
+        </button>
+
         <div class="setting-row setting-row-stack">
           <div class="setting-label-group">
             <label class="setting-label" for="streamRelayUrlInput">Stream Relay URL</label>
@@ -195,6 +211,18 @@
       <p class="modal-message" id="aboutModalMessage"></p>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="aboutOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scan Unresponsive Channels Warning Modal -->
+  <div class="modal-backdrop" id="scanConfirmModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="scanConfirmTitle" aria-describedby="scanConfirmMessage">
+      <h2 class="modal-title" id="scanConfirmTitle">Remove Unresponsive Channels</h2>
+      <p class="modal-message" id="scanConfirmMessage">This process may take a while (several minutes) because each channel will be tested. Unresponsive channels will be hidden on this device. You can restore them later.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="scanCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="scanOkBtn">OK</button>
       </div>
     </div>
   </div>

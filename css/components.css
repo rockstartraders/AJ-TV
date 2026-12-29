@@ -2735,3 +2735,27 @@ button.setting-row:hover {
   }
 }
 
+
+/* Scan banner (unresponsive channel scan) */
+.scan-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-high) 92%, #000 8%);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-md);
+}
+.scan-banner[hidden] { display: none !important; }
+.scan-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--on-surface);
+}

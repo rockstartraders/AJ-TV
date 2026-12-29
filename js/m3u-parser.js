@@ -6,7 +6,7 @@
    - Fetch chain: Serverless Proxy -> XOR-obfuscated URL -> Demo playlist
    ========================================================================== */
 
-import { getPlaylistCache, isPlaylistCacheCurrent, savePlaylist } from './store.js';
+import { getPlaylistCache, isPlaylistCacheCurrent, savePlaylist, getHiddenChannelUrls } from './store.js';
 import { PROXY_ENDPOINT, EXTRA_PROXY_ENDPOINTS, decodeM3UUrl } from './m3u-source.js';
 import { getDemoM3UText } from './demo-data.js';
 import { parseStreamHeaders, sanitizeHeaderValue } from './stream-relay.js';
@@ -105,7 +105,14 @@ function isBlockedStream3Channel(provider, url) {
 
 function filterBlockedChannels(channels) {
   if (!Array.isArray(channels)) return [];
-  return channels.filter((ch) => ch && !isBlockedStream3Channel(ch.provider, ch.url));
+  const hidden = new Set(getHiddenChannelUrls());
+  return channels.filter((ch) => {
+    if (!ch) return false;
+    if (isBlockedStream3Channel(ch.provider, ch.url)) return false;
+    const url = String(ch.url || '').trim();
+    if (url && hidden.has(url)) return false;
+    return true;
+  });
 }
 
 export function slugify(input) {
