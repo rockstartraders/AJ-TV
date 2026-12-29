@@ -59,6 +59,7 @@ const els = {
   npSchedule: document.getElementById('npSchedule'),
   npBookmark: document.getElementById('npBookmark'),
   npStatusBadge: document.getElementById('npStatusBadge'),
+  npStatusBadge: document.getElementById('npStatusBadge'),
 };
 
 const player = new PlayerController({
@@ -254,6 +255,7 @@ function revealStageIfNeeded() {
 function selectChannel(id, { play = true, reveal = false } = {}) {
   const channel = channels.find((ch) => ch.id === id);
   if (!channel) return;
+  if (isMobileLineupDrawer()) closeLineupDrawer();
 
   activeChannelId = channel.id;
   setLastChannel(channel.id);
@@ -520,6 +522,45 @@ async function runUnresponsiveChannelScan() {
   if (closeBtn) closeBtn.hidden = false;
   scanningChannels = false;
 }
+
+/* --------------------------------------------------------------------------
+   Mobile Lineup Drawer
+   -------------------------------------------------------------------------- */
+
+const drawerToggle = document.getElementById('lineupDrawerToggle');
+const drawerClose = document.getElementById('lineupDrawerClose');
+const drawerBackdrop = document.getElementById('lineupDrawerBackdrop');
+const lineupPanel = document.getElementById('lineupPanel');
+
+function isMobileLineupDrawer() {
+  return window.matchMedia('(max-width: 639px)').matches;
+}
+
+function openLineupDrawer() {
+  if (!lineupPanel || !isMobileLineupDrawer()) return;
+  lineupPanel.classList.add('is-open');
+  if (drawerBackdrop) drawerBackdrop.hidden = false;
+  if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'true');
+}
+
+function closeLineupDrawer() {
+  if (!lineupPanel) return;
+  lineupPanel.classList.remove('is-open');
+  if (drawerBackdrop) drawerBackdrop.hidden = true;
+  if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'false');
+}
+
+drawerToggle?.addEventListener('click', openLineupDrawer);
+drawerClose?.addEventListener('click', closeLineupDrawer);
+drawerBackdrop?.addEventListener('click', closeLineupDrawer);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lineupPanel?.classList.contains('is-open')) closeLineupDrawer();
+});
+
+window.addEventListener('resize', () => {
+  if (!isMobileLineupDrawer()) closeLineupDrawer();
+});
 
 /* --------------------------------------------------------------------------
    Boot — paint instantly from cache, then load fresh if needed

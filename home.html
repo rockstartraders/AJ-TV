@@ -65,8 +65,14 @@
 
   <main class="page-main app-shell">
     <div class="home-layout">
-      <section class="lineup-panel" aria-labelledby="lineupHeading">
-        <h1 class="lineup-heading" id="lineupHeading"><span class="lineup-light">CHANNEL</span> <span class="lineup-bold">LINEUP</span></h1>
+      <div class="lineup-drawer-backdrop" id="lineupDrawerBackdrop" hidden></div>
+      <section class="lineup-panel" aria-labelledby="lineupHeading" id="lineupPanel">
+        <div class="lineup-drawer-head">
+          <h1 class="lineup-heading" id="lineupHeading"><span class="lineup-light">CHANNEL</span> <span class="lineup-bold">LINEUP</span></h1>
+          <button type="button" class="icon-btn lineup-drawer-close" id="lineupDrawerClose" aria-label="Close channel lineup">
+            <span data-icon="close" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="lineup-controls">
           <div class="search-field">
             <span data-icon="search" aria-hidden="true"></span>
@@ -137,6 +143,11 @@
             </div>
           </div>
         </section>
+
+        <button type="button" class="btn btn-secondary lineup-drawer-toggle" id="lineupDrawerToggle" aria-controls="lineupPanel" aria-expanded="false">
+          <span data-icon="menu" aria-hidden="true"></span>
+          <span>Channel Lineup</span>
+        </button>
       </section>
     </div>
   </main>
