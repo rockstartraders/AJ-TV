@@ -162,6 +162,17 @@
           <span class="label-md" style="color: var(--primary); flex: none;">Clear</span>
         </button>
 
+        <div class="setting-row setting-row-stack">
+          <div class="setting-label-group">
+            <label class="setting-label" for="streamRelayUrlInput">Stream Relay URL</label>
+            <span class="setting-desc">Optional. Use a custom relay for streams (e.g. a Cloudflare Worker or local relay). Leave empty for default.</span>
+          </div>
+          <div class="settings-input-row">
+            <input id="streamRelayUrlInput" class="settings-text-input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://your-relay.example/stream">
+            <button type="button" class="btn btn-secondary btn-sm" id="saveRelayUrlBtn">Save</button>
+          </div>
+        </div>
+
         <p class="settings-status" id="settingsStatus" role="status" aria-live="polite"></p>
 
         <!-- <div class="app-info-block">

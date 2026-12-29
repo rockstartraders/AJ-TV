@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   resumeLast: true,
   lowLatency: true,
   autoReload: true,
+  streamRelayUrl: '',
 });
 
 const PENDING_CHANNEL_KEY = 'ryansnetcafe_pending_channel';
@@ -94,6 +95,10 @@ export function getSettings() {
     lowLatency:
       parsed.lowLatency !== undefined ? Boolean(parsed.lowLatency) : DEFAULT_SETTINGS.lowLatency,
     autoReload: Boolean(autoReloadValue),
+    streamRelayUrl:
+      typeof parsed.streamRelayUrl === 'string'
+        ? parsed.streamRelayUrl.trim()
+        : DEFAULT_SETTINGS.streamRelayUrl,
   };
 }
 
@@ -103,6 +108,7 @@ export function saveSettings(patch) {
   next.resumeLast = Boolean(next.resumeLast);
   next.lowLatency = Boolean(next.lowLatency);
   next.autoReload = Boolean(next.autoReload);
+  next.streamRelayUrl = typeof next.streamRelayUrl === 'string' ? next.streamRelayUrl.trim() : '';
   safeSet(STORAGE_KEYS.SETTINGS, JSON.stringify(next));
   emit('ryans:settings', next);
   return next;

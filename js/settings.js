@@ -48,6 +48,17 @@ function syncPlaybackControls() {
   });
 }
 
+const relayUrlInput = document.getElementById('streamRelayUrlInput');
+const saveRelayUrlBtn = document.getElementById('saveRelayUrlBtn');
+
+function syncRelayUrlControl() {
+  if (!relayUrlInput) return;
+  const next = getSettings().streamRelayUrl || '';
+  if (relayUrlInput.value !== next && document.activeElement !== relayUrlInput) {
+    relayUrlInput.value = next;
+  }
+}
+
 document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
   btn.addEventListener('click', () => {
     setTheme(btn.dataset.themeChoice);
@@ -73,10 +84,31 @@ document.querySelectorAll('[data-setting-switch]').forEach((btn) => {
   });
 });
 
-document.addEventListener('ryans:settings', syncPlaybackControls);
+if (saveRelayUrlBtn && relayUrlInput) {
+  const saveRelayUrl = () => {
+    const value = relayUrlInput.value.trim();
+    saveSettings({ streamRelayUrl: value });
+    showStatus(value ? 'Stream relay URL saved. Reload a channel to apply.' : 'Stream relay URL cleared. Default relay will be used.');
+  };
+  saveRelayUrlBtn.addEventListener('click', saveRelayUrl);
+  relayUrlInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      saveRelayUrl();
+    }
+  });
+}
+
+document.addEventListener('ryans:settings', () => {
+  syncPlaybackControls();
+  syncRelayUrlControl();
+});
 
 window.addEventListener('storage', (event) => {
-  if (event.key === 'ryansnetcafe_settings' || event.key === null) syncPlaybackControls();
+  if (event.key === 'ryansnetcafe_settings' || event.key === null) {
+    syncPlaybackControls();
+    syncRelayUrlControl();
+  }
   if (event.key === 'ryansnetcafe_theme' || event.key === null) {
     applyTheme();
     syncThemeButtons();
@@ -165,3 +197,4 @@ document.addEventListener('keydown', (event) => {
 
 syncThemeButtons();
 syncPlaybackControls();
+syncRelayUrlControl();

@@ -116,8 +116,22 @@ export class PlayerController {
     this._bindFullscreenAutoHide();
   }
 
+  _getCustomRelayBase() {
+    try {
+      const v = String(getSettings().streamRelayUrl || '').trim();
+      if (!v) return '';
+      const u = new URL(v, location.origin);
+      const cleanPath = u.pathname.replace(/\/+$/, '') || '/api/stream';
+      return u.origin === location.origin ? cleanPath : `${u.origin}${cleanPath}`;
+    } catch {
+      return '';
+    }
+  }
+
   _getRelayBase() {
     try {
+      const custom = this._getCustomRelayBase();
+      if (custom) return custom;
       const cached = getPlaylistCache();
       const raw = (cached && cached.streamBase) || STREAM_PROXY_ENDPOINT || '/api/stream';
       const u = new URL(raw, location.origin);
@@ -132,11 +146,13 @@ export class PlayerController {
     const target = String(targetUrl || '');
     const isHttp = target.toLowerCase().startsWith('http://');
     const needsHeaderRelay = Boolean(channel?.userAgent || channel?.referrer);
+    const custom = this._getCustomRelayBase();
     // For https streams that need UA/Referer relay, prefer Cloudflare Worker
     // (Vercel relay can be geo-blocked by some providers). For http/mixed-content
     // streams, use the default relay (Vercel/local) which can reach non-standard ports.
-    const useCf = !basePathOverride && !isHttp && needsHeaderRelay && /^https?:\/\//i.test(String(CF_STREAM_PROXY_ENDPOINT || ''));
-    const basePath = basePathOverride || (useCf ? CF_STREAM_PROXY_ENDPOINT : this._getRelayBase());
+    // A user-configured relay URL overrides the automatic choice.
+    const useCf = !custom && !basePathOverride && !isHttp && needsHeaderRelay && /^https?:\/\//i.test(String(CF_STREAM_PROXY_ENDPOINT || ''));
+    const basePath = basePathOverride || (custom || (useCf ? CF_STREAM_PROXY_ENDPOINT : this._getRelayBase()));
     const rel = buildRelayUrl(targetUrl, {
       userAgent: channel?.userAgent || '',
       referrer: channel?.referrer || '',
