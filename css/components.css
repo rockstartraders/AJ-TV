@@ -2886,6 +2886,10 @@ button.setting-row:hover {
     width: 100%;
     justify-content: center;
     margin-top: 10px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
   .lineup-drawer-head {
     display: flex;
