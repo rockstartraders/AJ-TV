@@ -524,7 +524,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
+  background: var(--logo-plate, #DCE6E1);
   border-radius: var(--radius-md);
   border: 1px solid rgba(109, 122, 113, 0.18);
   overflow: hidden;
