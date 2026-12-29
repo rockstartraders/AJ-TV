@@ -2888,7 +2888,7 @@ button.setting-row:hover {
     margin-top: 10px;
     border-radius: 10px;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 400;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
