@@ -1,5 +1,5 @@
 /* Graphite Sage Service Worker — app shell offline support, never caches streams/API */
-const CACHE_NAME = 'graphite-sage-shell-v17';
+const CACHE_NAME = 'graphite-sage-shell-v18';
 const CORE_ASSETS = [
   './',
   './index.html',
