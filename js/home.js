@@ -112,6 +112,14 @@ function programTitleFor(channel) {
   return getCurrentProgramTitle(channel, epgData);
 }
 
+function programScheduleFor(channel) {
+  if (!channel) return '';
+  const { shows } = getChannelSchedule(channel, epgData);
+  const current = shows && shows[0];
+  if (!current) return '';
+  return formatTimeRange(current.start, current.end);
+}
+
 function logoImgHTML(channel, cls = '') {
   const src = channel.logo || logoFallbackDataUri(channel.name);
   return `<img src="${escapeHTML(src)}" alt="" class="${cls}" data-logo-fallback data-channel-name="${escapeHTML(channel.name)}" loading="lazy" referrerpolicy="no-referrer">`;
@@ -221,7 +229,10 @@ function refreshProgramSubtitles() {
     if (ch) el.textContent = programTitleFor(ch);
   });
   const active = channels.find((c) => c.id === activeChannelId);
-  if (active) els.npProgram.textContent = programTitleFor(active);
+  if (active) {
+    els.npProgram.textContent = programTitleFor(active);
+    if (els.npSchedule) els.npSchedule.textContent = programScheduleFor(active);
+  }
 }
 
 function resetLineupScroll() {
