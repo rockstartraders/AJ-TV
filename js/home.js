@@ -57,8 +57,6 @@ const els = {
   npName: document.getElementById('npName'),
   npProgram: document.getElementById('npProgram'),
   npSchedule: document.getElementById('npSchedule'),
-  npProgressTrack: document.getElementById('npProgressTrack'),
-  npProgressFill: document.getElementById('npProgressFill'),
   npBookmark: document.getElementById('npBookmark'),
   npStatusBadge: document.getElementById('npStatusBadge'),
 };
@@ -114,33 +112,12 @@ function programTitleFor(channel) {
   return getCurrentProgramTitle(channel, epgData);
 }
 
-function getCurrentShow(channel) {
-  if (!channel) return null;
-  const { shows } = getChannelSchedule(channel, epgData);
-  return (shows && shows[0]) || null;
-}
-
 function programScheduleFor(channel) {
-  const current = getCurrentShow(channel);
+  if (!channel) return '';
+  const { shows } = getChannelSchedule(channel, epgData);
+  const current = shows && shows[0];
   if (!current) return '';
   return formatTimeRange(current.start, current.end);
-}
-
-function updateNowPlayingProgress(channel) {
-  const track = els.npProgressTrack;
-  const fill = els.npProgressFill;
-  if (!track || !fill) return;
-  const current = getCurrentShow(channel);
-  if (!current) {
-    track.hidden = true;
-    fill.style.width = '0%';
-    track.setAttribute('aria-valuenow', '0');
-    return;
-  }
-  const progress = Math.min(100, Math.max(0, Number(current.progress) || 0));
-  track.hidden = false;
-  fill.style.width = progress.toFixed(2) + '%';
-  track.setAttribute('aria-valuenow', String(Math.round(progress)));
 }
 
 function logoImgHTML(channel, cls = '') {
@@ -255,7 +232,6 @@ function refreshProgramSubtitles() {
   if (active) {
     els.npProgram.textContent = programTitleFor(active);
     if (els.npSchedule) els.npSchedule.textContent = programScheduleFor(active);
-    updateNowPlayingProgress(active);
   }
 }
 
