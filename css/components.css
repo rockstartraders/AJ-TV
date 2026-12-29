@@ -2847,6 +2847,27 @@ button.setting-row:hover {
   padding-top: 4px;
   padding-bottom: 10px;
   margin-bottom: 8px;
+  margin-left: calc(-1 * max(var(--space-md), env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(var(--space-md), env(safe-area-inset-right, 0px)));
+  padding-left: max(var(--space-md), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-md), env(safe-area-inset-right, 0px));
 }
 .epg-sticky-top .epg-hero { margin-bottom: 10px; }
 .epg-sticky-top .epg-folder-tabs { margin-bottom: 0; }
+
+@media (min-width: 640px) {
+  .epg-sticky-top {
+    margin-left: calc(-1 * max(var(--space-lg), env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(var(--space-lg), env(safe-area-inset-right, 0px)));
+    padding-left: max(var(--space-lg), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-lg), env(safe-area-inset-right, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .epg-sticky-top {
+    margin-left: calc(-1 * max(var(--space-xl), env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(var(--space-xl), env(safe-area-inset-right, 0px)));
+    padding-left: max(var(--space-xl), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-xl), env(safe-area-inset-right, 0px));
+  }
+}
