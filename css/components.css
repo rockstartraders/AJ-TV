@@ -1383,6 +1383,12 @@
   flex: none;
 }
 
+/* Mobile/small-device only: bookmark next to working pill (drawer UI present) */
+#npBookmark { display: none; }
+@media (max-width: 639px) {
+  #npBookmark { display: inline-flex; }
+}
+
 .on-air-badge {
   display: inline-flex;
   align-items: center;
