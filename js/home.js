@@ -193,11 +193,12 @@ function syncBookmarkButtons() {
 function setNowPlayingStatus(status) {
   const badge = els.npStatusBadge;
   if (!badge) return;
-  const s = status === 'working' ? 'working' : status === 'unresponsive' ? 'unresponsive' : 'unknown';
+  const s = status === 'working' ? 'working' : status === 'unresponsive' ? 'unresponsive' : '';
   badge.classList.toggle('is-working', s === 'working');
   badge.classList.toggle('is-unresponsive', s === 'unresponsive');
-  badge.classList.toggle('is-unknown', s === 'unknown');
-  badge.textContent = s === 'working' ? 'Working' : s === 'unresponsive' ? 'Unresponsive' : 'Unknown';
+  badge.classList.remove('is-unknown');
+  badge.textContent = s === 'working' ? 'Working' : s === 'unresponsive' ? 'Unresponsive' : '';
+  badge.hidden = !s;
 }
 
 function updateNowPlayingCard(channel) {
