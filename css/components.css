@@ -2810,3 +2810,15 @@ button.setting-row:hover {
   color: var(--on-surface-variant);
 }
 .scan-modal-card .modal-actions { margin-top: 18px; }
+
+.scan-results { margin-top: 14px; }
+.scan-results-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--on-surface); }
+.scan-results-list {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+.scan-results-list li + li { margin-top: 4px; }

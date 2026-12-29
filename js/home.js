@@ -394,6 +394,7 @@ async function runUnresponsiveChannelScan() {
     if (countEl) countEl.textContent = `${done} / ${total}`;
     if (pctEl) pctEl.textContent = pct + '%';
   };
+  const oldResults = banner.querySelector('.scan-results'); if (oldResults) oldResults.remove();
   banner.hidden = false;
   updateProgress(0);
 
@@ -417,17 +418,18 @@ async function runUnresponsiveChannelScan() {
       player.load(ch);
       const result = await waitForResult(12000);
       if (result === 'good') goodCount += 1;
-      else bad.push(ch.url);
+      else bad.push({ url: ch.url, name: ch.name, provider: ch.provider || '' });
     } catch {
-      bad.push(ch.url);
+      bad.push({ url: ch.url, name: ch.name, provider: ch.provider || '' });
     }
     updateProgress(i + 1);
     await new Promise((r) => setTimeout(r, 250));
   }
 
   if (bad.length && !cancelled) {
-    addHiddenChannelUrls(bad);
-    channels = channels.filter((ch) => !bad.includes(ch.url));
+    addHiddenChannelUrls(bad.map((b) => b.url));
+    const badUrls = new Set(bad.map((b) => b.url));
+    channels = channels.filter((ch) => !badUrls.has(ch.url));
     renderPills();
     renderChannelList();
     refreshProgramSubtitles();
@@ -440,9 +442,38 @@ async function runUnresponsiveChannelScan() {
   els.video.muted = previousMuted;
   els.video.volume = previousVolume;
 
-  text.textContent = cancelled
+  const summary = cancelled
     ? `Scan cancelled. ${bad.length} unresponsive channel(s) hidden so far.`
     : `Scan complete. ${bad.length} unresponsive channel(s) hidden, ${goodCount} working.`;
+  text.textContent = summary;
+
+  // Show results list
+  const oldList = banner.querySelector('.scan-results');
+  if (oldList) oldList.remove();
+  if (bad.length) {
+    const results = document.createElement('div');
+    results.className = 'scan-results';
+    const title = document.createElement('p');
+    title.className = 'scan-results-title';
+    title.textContent = 'Hidden unresponsive channels:';
+    const list = document.createElement('ul');
+    list.className = 'scan-results-list';
+    bad.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item.provider ? `${item.name} (${item.provider})` : item.name;
+      list.appendChild(li);
+    });
+    results.append(title, list);
+    const actions = banner.querySelector('.modal-actions');
+    banner.querySelector('.scan-modal-card').insertBefore(results, actions);
+  } else if (!cancelled) {
+    const results = document.createElement('div');
+    results.className = 'scan-results';
+    results.innerHTML = '<p class="scan-results-title">No unresponsive channels found.</p>';
+    const actions = banner.querySelector('.modal-actions');
+    banner.querySelector('.scan-modal-card').insertBefore(results, actions);
+  }
+
   cancelBtn.hidden = true;
   if (closeBtn) closeBtn.hidden = false;
   scanningChannels = false;
