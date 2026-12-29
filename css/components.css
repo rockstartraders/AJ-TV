@@ -1399,6 +1399,21 @@
   white-space: nowrap;
 }
 
+.on-air-badge.status-badge.is-working {
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
+}
+
+.on-air-badge.status-badge.is-unresponsive {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.on-air-badge.status-badge.is-unknown {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+
 @media (max-width: 379px) {
   .now-playing-grid {
     gap: 8px;

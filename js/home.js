@@ -14,6 +14,10 @@ import {
   isFavorite,
   toggleFavorite,
   onStoreSync,
+  addHiddenChannelUrls,
+  consumeChannelScanRequest,
+  getChannelHealth,
+  setChannelHealth,
 } from './store.js';
 import { loadPlaylist, getFolderTabs } from './m3u-parser.js';
 import { getEpg, getChannelSchedule, getCurrentProgramTitle } from './epg.js';
@@ -53,6 +57,7 @@ const els = {
   npName: document.getElementById('npName'),
   npProgram: document.getElementById('npProgram'),
   npBookmark: document.getElementById('npBookmark'),
+  npStatusBadge: document.getElementById('npStatusBadge'),
 };
 
 const player = new PlayerController({
@@ -79,6 +84,18 @@ const player = new PlayerController({
 player._updatePlayPauseIcon();
 player._updateVolumeUi();
 player._updateFullscreenIcon();
+
+player.onStateChange((state) => {
+  const activeChannel = channels.find((c) => c.id === activeChannelId);
+  if (!activeChannel) return;
+  if (state.error) {
+    setChannelHealth(activeChannel.url, 'unresponsive');
+    setNowPlayingStatus('unresponsive');
+  } else if (state.playing && !state.loading) {
+    setChannelHealth(activeChannel.url, 'working');
+    setNowPlayingStatus('working');
+  }
+});
 
 let channels = [];
 let epgData = null;
@@ -171,6 +188,16 @@ function syncBookmarkButtons() {
     els.npBookmark.setAttribute('aria-pressed', activeFav ? 'true' : 'false');
     els.npBookmark.classList.toggle('is-bookmarked', activeFav);
   }
+}
+
+function setNowPlayingStatus(status) {
+  const badge = els.npStatusBadge;
+  if (!badge) return;
+  const s = status === 'working' ? 'working' : status === 'unresponsive' ? 'unresponsive' : 'unknown';
+  badge.classList.toggle('is-working', s === 'working');
+  badge.classList.toggle('is-unresponsive', s === 'unresponsive');
+  badge.classList.toggle('is-unknown', s === 'unknown');
+  badge.textContent = s === 'working' ? 'Working' : s === 'unresponsive' ? 'Unresponsive' : 'Unknown';
 }
 
 function updateNowPlayingCard(channel) {

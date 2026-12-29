@@ -378,3 +378,45 @@ export function consumeChannelScanRequest() {
   if (raw) safeRemove(SCAN_REQUEST_KEY);
   return raw === '1';
 }
+
+
+/* --------------------------------------------------------------------------
+   Passive Channel Health (local only)
+   -------------------------------------------------------------------------- */
+
+export function getChannelHealthMap() {
+  const raw = safeGet('ryansnetcafe_channel_health');
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function getChannelHealth(url) {
+  const key = String(url || '').trim();
+  if (!key) return { status: 'unknown', at: 0 };
+  const map = getChannelHealthMap();
+  const entry = map[key];
+  if (!entry || typeof entry !== 'object') return { status: 'unknown', at: 0 };
+  const status = entry.status === 'working' || entry.status === 'unresponsive' ? entry.status : 'unknown';
+  return { status, at: Number(entry.at) || 0 };
+}
+
+export function setChannelHealth(url, status) {
+  const key = String(url || '').trim();
+  if (!key) return;
+  const nextStatus = status === 'working' || status === 'unresponsive' ? status : 'unknown';
+  const map = getChannelHealthMap();
+  map[key] = { status: nextStatus, at: Date.now() };
+  // keep map bounded
+  const keys = Object.keys(map);
+  if (keys.length > 500) {
+    keys.sort((a,b) => (Number(map[a]?.at)||0) - (Number(map[b]?.at)||0));
+    for (const k of keys.slice(0, keys.length - 500)) delete map[k];
+  }
+  safeSet('ryansnetcafe_channel_health', JSON.stringify(map));
+  emit('ryans:channel-health', { url: key, status: nextStatus });
+}
