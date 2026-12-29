@@ -23,7 +23,19 @@ export function initPullToRefresh({ enabled = true, threshold = 72 } = {}) {
     indicator = document.createElement('div');
     indicator.className = 'ptr-indicator';
     indicator.setAttribute('aria-hidden', 'true');
-    indicator.innerHTML = '<span class="ptr-indicator-dot"></span><span class="ptr-indicator-text">Pull to refresh</span>';
+    indicator.innerHTML = `<span class="ptr-indicator-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+        <g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="50" y1="33" x2="27" y2="10"/><line x1="50" y1="33" x2="73" y2="10"/>
+          <line x1="25" y1="85" x2="20" y2="92"/><line x1="75" y1="85" x2="80" y2="92"/>
+          <rect x="10" y="33" width="80" height="53" rx="13"/>
+          <rect x="18" y="40" width="52" height="38" rx="10" stroke-width="3.4"/>
+          <circle cx="79" cy="49" r="4.4" stroke-width="2.8"/>
+        </g>
+        <circle cx="26" cy="9" r="3.4" fill="currentColor"/>
+        <circle cx="74" cy="9" r="3.4" fill="currentColor"/>
+      </svg>
+    </span>`;
     document.body.appendChild(indicator);
     return indicator;
   }
@@ -33,9 +45,10 @@ export function initPullToRefresh({ enabled = true, threshold = 72 } = {}) {
     const clamped = Math.max(0, Math.min(d, threshold * 1.4));
     el.style.transform = `translate(-50%, ${clamped - 44}px)`;
     el.style.opacity = String(Math.min(1, clamped / 30));
-    const text = el.querySelector('.ptr-indicator-text');
-    if (text) text.textContent = ready ? 'Release to refresh' : 'Pull to refresh';
     el.classList.toggle('is-ready', ready);
+    const icon = el.querySelector('.ptr-indicator-icon');
+    if (icon && !ready) icon.style.transform = `rotate(${Math.round(clamped * 4)}deg)`;
+    if (icon && ready) icon.style.transform = '';
   }
 
   function hideIndicator() {
