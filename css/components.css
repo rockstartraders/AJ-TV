@@ -2888,8 +2888,9 @@ button.setting-row:hover {
     margin-top: 10px;
     border-radius: 10px;
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .lineup-drawer-head {
     display: flex;
