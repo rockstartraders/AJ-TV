@@ -160,6 +160,13 @@ export class PlayerController {
     if (relayFirst) {
       // Progressive http:// audio on plain http:// page can also try direct last.
       if (isProgressive && origin.startsWith('http:')) return [relayUrl, direct];
+      // https streams: try relay first but fall back to direct. The relay may be
+      // unavailable/geo-blocked on hosted deployments (e.g. Vercel), while the
+      // browser can often play the https stream directly.
+      try {
+        const u = new URL(direct);
+        if (u.protocol === 'https:') return [relayUrl, direct];
+      } catch {}
       return [relayUrl];
     }
     return direct === relayUrl ? [direct] : [direct, relayUrl];
